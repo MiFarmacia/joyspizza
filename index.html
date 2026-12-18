@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joe's Pizza | Pizzas al 2x1 en Agua Azul, Neza</title>
+<meta name="description" content="Pizzas al 2x1, Pizza Mega, Pizza de Dedos y Pizza Barra con orilla rellena de queso. Servicio a domicilio sin costo extra en Col. Agua Azul, Nezahualcóyotl. Abierto de 12:00 pm a 10:30 pm.">
+<meta property="og:title" content="Joe's Pizza | Pizzas al 2x1 en Agua Azul, Neza">
+<meta property="og:description" content="Especialidades al 2x1 y servicio a domicilio sin costo extra. Arma tu pedido y envíalo por WhatsApp.">
+<meta property="og:image" content="img/compartir.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="img/icono.png">
+<style>
+@font-face{font-family:"Bebas Neue";src:url(fuentes/bebas-neue.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:400;src:url(fuentes/inter-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:600;src:url(fuentes/inter-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:800;src:url(fuentes/inter-800.woff2) format("woff2");font-display:swap}
+:root{--negro:#111;--negro2:#1b1b1b;--negro3:#2a2a2a;--rojo:#d62828;--rojo2:#b01e1e;--amarillo:#ffc300;--blanco:#fff;--gris:#bdbdbd;--verde:#25d366;--verde-osc:#08361a;--radio:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{overflow-x:hidden;font-family:Inter,system-ui,sans-serif;background:var(--negro);color:var(--blanco);line-height:1.5}
+body.bloqueado{overflow:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.contenedor{width:min(1150px,92%);margin:auto}
+h1,h2,h3,.titulo{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:1px;line-height:1;font-weight:400}
+h2{font-size:clamp(2.4rem,6vw,3.6rem);text-align:center}
+h2 span{color:var(--amarillo)}
+.sub{color:var(--gris);text-align:center;max-width:620px;margin:10px auto 30px}
+section{padding:70px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;min-height:48px;border-radius:999px;font-weight:800;border:0;cursor:pointer;font-size:1rem;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--verde);color:var(--verde-osc)}
+.btn-rojo{background:var(--rojo);color:var(--blanco)}
+.btn-rojo:hover{background:var(--rojo2)}
+.btn-amarillo{background:var(--amarillo);color:var(--negro)}
+.btn-borde{border:2px solid var(--blanco);color:var(--blanco);background:transparent}
+.btn svg{width:20px;height:20px;fill:currentColor}
+header{position:sticky;top:0;z-index:50;background:rgba(17,17,17,.94);backdrop-filter:blur(8px);border-bottom:3px solid var(--rojo)}
+.barra{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.barra .logo{height:50px;width:auto}
+nav{display:flex;gap:22px;font-weight:600}
+nav a:hover{color:var(--amarillo)}
+.estado{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:800;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.estado.abierto{background:rgba(37,211,102,.15);color:var(--verde)}
+.estado.cerrado{background:rgba(255,195,0,.15);color:var(--amarillo)}
+.estado i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:parpadeo 1.6s ease-in-out infinite}
+@keyframes parpadeo{0%,100%{opacity:1}50%{opacity:.3}}
+.portada{position:relative;min-height:calc(100vh - 68px);display:flex;align-items:center;overflow:hidden;background:radial-gradient(circle at 72% 50%,#3a1010 0%,#1a1010 42%,#0d0d0d 100%)}
+.portada .contenedor{padding:50px 0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:center}
+.escenario{position:relative;height:min(560px,70vh);min-height:340px}
+.mover{position:absolute;left:50%;top:50%;width:min(440px,80%);aspect-ratio:1;transform:translate(-50%,-50%);touch-action:none;cursor:grab;z-index:3;will-change:transform}
+.mover.arrastrando{cursor:grabbing}
+.flota{width:100%;height:100%;animation:flotar 3.2s ease-in-out infinite}
+.inclina{width:100%;height:100%;border-radius:50%;box-shadow:0 34px 60px rgba(0,0,0,.65),0 0 0 8px rgba(255,195,0,.1);transition:transform .2s}
+.inclina img{width:100%;height:100%;border-radius:50%;animation:girar 30s linear infinite;user-select:none;-webkit-user-drag:none;pointer-events:none}
+@keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes girar{to{transform:rotate(360deg)}}
+.trozo{position:absolute;z-index:2;opacity:.92;will-change:transform}
+.trozo i{display:block;width:100%;height:100%;animation:bailar 4s ease-in-out infinite}
+.trozo.pep i{border-radius:50%;background:radial-gradient(circle at 35% 35%,#e14b3b,#a31f16);box-shadow:inset 0 0 0 3px rgba(0,0,0,.12)}
+.trozo.jal i{border-radius:50%;border:6px solid #4f8a2b;background:radial-gradient(circle,#d9e7a6 0 30%,#7fa83f 31%)}
+.trozo.pina i{border-radius:4px;background:#f5c542}
+.trozo.agua i{border-radius:60% 60% 50% 50%/80% 80% 30% 30%;background:linear-gradient(180deg,#b5d36b,#6f9a2e)}
+@keyframes bailar{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-12px) rotate(22deg)}}
+.pista{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:.9rem;color:#cfcfcf;z-index:4;pointer-events:none}
+.precios{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.precios div{background:rgba(255,255,255,.06);border-radius:14px;padding:8px 16px;text-align:center;min-width:96px}
+.precios b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-size:2rem;color:var(--amarillo);font-weight:400;line-height:1.1}
+.precios small{color:#cfcfcf;font-size:.78rem}
+.etiqueta{display:inline-block;background:var(--amarillo);color:var(--negro);font-weight:800;padding:6px 14px;border-radius:999px;font-size:.85rem;margin-bottom:18px}
+.portada h1{font-size:clamp(3.4rem,11vw,7rem);max-width:700px}
+.portada h1 span{color:var(--rojo)}
+.portada p{font-size:1.15rem;max-width:520px;margin:16px 0 28px;color:#e6e6e6}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.datos{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;font-weight:600}
+.datos b{color:var(--amarillo)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.chip{background:var(--negro3);color:var(--blanco);border:0;border-radius:999px;padding:11px 20px;min-height:44px;font-weight:800;font-size:.95rem;cursor:pointer;transition:background .15s}
+.chip.activo{background:var(--amarillo);color:var(--negro)}
+.carrusel-caja{position:relative}
+.carrusel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-width:none;scroll-behavior:smooth}
+.carrusel::-webkit-scrollbar{display:none}
+.producto{flex:none;width:290px;scroll-snap-align:start;background:var(--negro2);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;animation:entrar .35s ease both}
+@keyframes entrar{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.producto .foto{position:relative}
+.producto .foto img{width:100%;aspect-ratio:1/0.85;object-fit:cover}
+.producto .foto span{position:absolute;top:12px;left:12px;background:var(--rojo);font-size:.75rem;font-weight:800;padding:5px 11px;border-radius:999px}
+.producto .cuerpo{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.producto .titulo{font-size:2rem}
+.producto p{color:#d4d4d4;font-size:.92rem;line-height:1.4;flex:1}
+.producto .pie{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:10px}
+.precio{font-family:"Bebas Neue",Impact,sans-serif;font-size:2.4rem;color:var(--amarillo);line-height:1}
+.producto .btn{padding:11px 18px;font-size:.92rem}
+.flecha{position:absolute;top:40%;width:48px;height:48px;border-radius:50%;border:0;background:var(--amarillo);color:var(--negro);font-size:1.4rem;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5);z-index:2}
+.flecha.izq{left:-14px}
+.flecha.der{right:-14px}
+.envio{display:flex;gap:14px;align-items:center;background:var(--negro2);border-radius:var(--radio);padding:16px 18px;max-width:560px;margin:14px auto 0}
+.envio .ic{width:46px;height:46px;border-radius:12px;background:var(--rojo);display:flex;align-items:center;justify-content:center;flex:none}
+.envio .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.envio div:last-child{font-size:.92rem;color:var(--gris)}
+.envio b{color:var(--blanco)}
+.tamanos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tamano{background:var(--negro2);border:2px solid var(--negro3);border-radius:var(--radio);padding:20px 12px;text-align:center;cursor:pointer;transition:border-color .15s,transform .15s;color:var(--blanco)}
+.tamano:hover{transform:translateY(-3px)}
+.tamano.activo{border-color:var(--amarillo);background:#221d08}
+.tamano .titulo{font-size:1.8rem}
+.tamano .precio{font-size:2.5rem}
+.tamano small{color:var(--gris);display:block}
+.armar{margin-top:22px;background:var(--negro2);border-radius:var(--radio);padding:24px;display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:end;border:2px solid var(--negro3)}
+label{font-weight:600;font-size:.9rem;color:var(--gris);display:block;margin-bottom:6px}
+select,input,textarea{width:100%;padding:13px 14px;border-radius:12px;background:var(--negro);color:var(--blanco);border:2px solid var(--negro3);font-size:1rem;font-family:inherit}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--amarillo)}
+.resumen{grid-column:1/-1;color:var(--gris);font-size:.95rem}
+.resumen b{color:var(--blanco)}
+.especialidades{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:36px}
+.esp{background:var(--negro2);border-radius:var(--radio);padding:18px;display:flex;flex-direction:column;gap:6px}
+.esp .titulo{font-size:1.6rem;color:var(--amarillo)}
+.esp p{color:#dcdcdc;font-size:.95rem;flex:1}
+.esp button{align-self:flex-start;background:none;border:1px solid var(--gris);color:var(--blanco);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600;font-size:.85rem}
+.esp button:hover{border-color:var(--amarillo);color:var(--amarillo)}
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.galeria img{aspect-ratio:1;object-fit:cover;border-radius:12px;width:100%;transition:transform .2s}
+.galeria img:hover{transform:scale(1.03)}
+.galeria img:first-child{grid-column:span 2;grid-row:span 2}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.paso{background:var(--negro2);border-radius:var(--radio);padding:26px;text-align:center}
+.paso .n{width:52px;height:52px;border-radius:50%;background:var(--rojo);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-family:"Bebas Neue",Impact,sans-serif;font-size:1.9rem}
+.paso h3{font-size:1.7rem;margin-bottom:6px}
+.paso p{color:var(--gris)}
+.ubicacion{display:grid;grid-template-columns:1fr 1.2fr;gap:26px}
+.info{background:var(--negro2);border-radius:var(--radio);padding:28px;display:flex;flex-direction:column;gap:18px}
+.info h3{font-size:1.5rem;color:var(--amarillo)}
+.info p,.info a{color:#e6e6e6}
+.info a:hover{color:var(--amarillo)}
+.mapa{border-radius:var(--radio);overflow:hidden;min-height:360px;border:2px solid var(--negro3)}
+.mapa iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+.resena{text-align:center;background:var(--amarillo);color:var(--negro)}
+.resena h2 span{color:var(--rojo)}
+.resena p{margin:12px auto 24px;max-width:560px;font-weight:600}
+footer{padding:34px 0 120px;text-align:center;color:var(--gris);font-size:.9rem;border-top:3px solid var(--rojo)}
+footer img{height:60px;width:auto;margin:0 auto 12px}
+.flotante{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:latido 2.4s infinite}
+.flotante svg{width:34px;height:34px;fill:#fff}
+@keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.barra-pedido{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);width:min(560px,calc(100% - 28px));z-index:65;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--verde);color:var(--verde-osc);border:0;border-radius:20px;padding:12px 18px;cursor:pointer;box-shadow:0 12px 34px rgba(37,211,102,.3);transition:transform .3s cubic-bezier(.2,1.2,.4,1)}
+.barra-pedido.ver{transform:translate(-50%,0)}
+.barra-pedido .izq{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1rem}
+.cuenta{background:var(--verde-osc);color:var(--verde);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+.cuenta.brinca{animation:brinco .35s ease-out}
+@keyframes brinco{40%{transform:scale(1.3)}}
+.barra-pedido .total{font-family:"Bebas Neue",Impact,sans-serif;font-size:1.8rem}
+.fondo-oscuro{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+.fondo-oscuro.ver{opacity:1;pointer-events:auto}
+.hoja{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(620px,100%);max-height:92vh;overflow-y:auto;background:var(--negro2);border-radius:24px 24px 0 0;z-index:90;padding:22px 20px 26px;transition:transform .3s cubic-bezier(.2,1,.4,1)}
+.hoja.ver{transform:translate(-50%,0)}
+.hoja .cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.hoja h3{font-size:2.2rem}
+.cerrar{width:44px;height:44px;border-radius:50%;border:0;background:var(--negro3);color:var(--blanco);font-size:1.3rem;cursor:pointer}
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--negro3)}
+.item img{width:58px;height:58px;border-radius:12px;object-fit:cover;flex:none}
+.item .det{flex:1;min-width:0}
+.item .det b{display:block}
+.item .det small{color:var(--gris);display:block;line-height:1.35}
+.cant{display:flex;align-items:center;gap:6px}
+.cant button{width:36px;height:36px;border-radius:50%;border:0;background:var(--negro3);color:var(--blanco);font-size:1.1rem;font-weight:800;cursor:pointer}
+.cant span{min-width:20px;text-align:center;font-weight:800}
+.suma{display:flex;justify-content:space-between;align-items:center;margin:16px 0}
+.suma .precio{font-size:2.6rem}
+.campos{display:grid;gap:12px;margin-bottom:16px}
+.pagos{display:flex;gap:8px}
+.pagos label{flex:1;margin:0}
+.pagos input{display:none}
+.pagos span{display:block;text-align:center;padding:12px;border-radius:12px;background:var(--negro);border:2px solid var(--negro3);color:var(--blanco);font-weight:800;cursor:pointer}
+.pagos input:checked+span{border-color:var(--amarillo);color:var(--amarillo)}
+.hoja .btn{width:100%}
+.vaciar{background:none;border:0;color:var(--gris);text-decoration:underline;cursor:pointer;margin-top:12px;width:100%;padding:8px}
+.vacio{color:var(--gris);text-align:center;padding:30px 0}
+.elegir-lista{display:grid;gap:12px;margin:6px 0 18px}
+.aviso{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--amarillo);color:var(--negro);padding:12px 20px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:75;white-space:nowrap}
+.aviso.ver{opacity:1;transform:translateX(-50%) translateY(0)}
+.error{color:#ff8a80;font-size:.9rem;font-weight:600;min-height:1.2em;margin-bottom:8px}
+@media (max-width:900px){
+nav{display:none}
+.ubicacion{grid-template-columns:1fr}
+.armar{grid-template-columns:1fr}
+.flecha{display:none}
+}
+@media (max-width:600px){
+section{padding:54px 0}
+.tamanos{grid-template-columns:1fr 1fr}
+.pasos{grid-template-columns:1fr}
+.galeria{grid-template-columns:1fr 1fr}
+.barra .logo{height:42px}
+.portada .contenedor{grid-template-columns:minmax(0,1fr);padding:30px 0 40px}
+.escenario{height:330px;min-height:0;order:2}
+.mover{width:250px;top:46%}
+.pista{bottom:-4px}
+.portada .texto{display:contents}
+.portada .arriba{order:1}
+.portada .abajo{order:3}
+.producto{width:78vw;max-width:300px}
+}
+@media (prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="contenedor barra">
+<a href="#inicio"><img class="logo" src="img/logo.webp" alt="Joe's Pizza" width="440" height="183"></a>
+<nav>
+<a href="#menu">Favoritas</a>
+<a href="menu.html">Menú completo</a>
+<a href="#dosxuno">Arma tu 2x1</a>
+<a href="#ubicacion">Ubicación</a>
+</nav>
+<span class="estado" id="estado"><i></i><span></span></span>
+</div>
+</header>
+
+<section class="portada" id="inicio">
+<div class="contenedor">
+<div class="texto">
+<div class="arriba">
+<span class="etiqueta">Servicio a domicilio sin costo extra</span>
+<h1>Especialidades <span>al 2x1</span> en Agua Azul</h1>
+</div>
+<div class="abajo">
+<p>Pizzas con orilla rellena de queso Philadelphia, Pizza Mega de 24 rebanadas y Pizza de Dedos. Arma tu pedido aquí y te lo llevamos hasta tu puerta.</p>
+<div class="acciones">
+<a class="btn btn-amarillo" href="#menu">Ver el menú</a>
+<a class="btn btn-borde" href="menu.html">Menú completo</a>
+</div>
+<div class="precios">
+<div><b>$209</b><small>2 chicas</small></div>
+<div><b>$359</b><small>2 grandes</small></div>
+<div><b>$439</b><small>2 familiares</small></div>
+</div>
+<div class="datos">
+<div>Abierto <b>todos los días</b></div>
+<div><b>12:00 pm</b> a <b>10:30 pm</b></div>
+<div>Efectivo o <b>transferencia</b></div>
+</div>
+</div>
+</div>
+<div class="escenario" id="escenario">
+<div class="mover" id="mover" aria-label="Pizza Joe's Especial, arrástrala">
+<div class="flota"><div class="inclina" id="inclina"><img src="img/pizza-recortada.webp" alt="Pizza Joe's Especial con aguacate" width="800" height="800" draggable="false"></div></div>
+</div>
+<p class="pista" id="pista">Arrastra la pizza con el dedo</p>
+</div>
+</div>
+</section>
+
+<section id="menu">
+<div class="contenedor">
+<h2>Las <span>favoritas</span></h2>
+<p class="sub">Desliza las tarjetas y agrega a tu pedido con un toque.</p>
+<div class="chips" id="categorias"></div>
+<div class="carrusel-caja">
+<button class="flecha izq" id="flechaIzq" aria-label="Anterior">&#8249;</button>
+<div class="carrusel" id="carrusel"></div>
+<button class="flecha der" id="flechaDer" aria-label="Siguiente">&#8250;</button>
+</div>
+<div style="text-align:center;margin-top:6px"><a class="btn btn-borde" href="menu.html">Ver menú completo y descargarlo</a></div>
+<div class="envio">
+<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v8H3z"/><path d="M14 10h4l3 3v2h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
+<div><b>Envío sin costo extra</b><br>Pagas en efectivo o por transferencia.</div>
+</div>
+</div>
+</section>
+
+<section id="dosxuno" style="background:var(--negro2)">
+<div class="contenedor">
+<h2>Arma tu <span>2x1</span></h2>
+<p class="sub">Elige el tamaño y tus dos especialidades favoritas.</p>
+<div class="tamanos" id="tamanos"></div>
+<div class="armar" style="background:var(--negro)">
+<div><label for="esp1">Primera pizza</label><select id="esp1"></select></div>
+<div><label for="esp2">Segunda pizza</label><select id="esp2"></select></div>
+<button class="btn btn-amarillo" id="agregar2x1">Agregar al pedido</button>
+<p class="resumen" id="resumen"></p>
+</div>
+<div class="especialidades" id="especialidades"></div>
+</div>
+</section>
+
+<section>
+<div class="contenedor">
+<h2>Recién salidas <span>del horno</span></h2>
+<p class="sub">Así llegan a tu casa, sin filtros.</p>
+<div class="galeria">
+<img src="img/mega-cuatro.webp" alt="Pizza Mega con cuatro especialidades" loading="lazy" width="900" height="900">
+<img src="img/joes-especial.webp" alt="Pizza Joe's Especial con aguacate" loading="lazy" width="900" height="900">
+<img src="img/pollo-bbq.webp" alt="Pizza de pollo BBQ" loading="lazy" width="900" height="900">
+<img src="img/dedos-aguacate.webp" alt="Pizza de Dedos con orilla rellena" loading="lazy" width="900" height="900">
+<img src="img/pepperoni.webp" alt="Pizza de pepperoni" loading="lazy" width="900" height="900">
+<img src="img/mega-surtida.webp" alt="Pizza Mega surtida" loading="lazy" width="900" height="900">
+<img src="img/corazon.webp" alt="Pizza en forma de corazón" loading="lazy" width="900" height="900">
+<img src="img/dedos-chorizo.webp" alt="Pizza de Dedos con chorizo" loading="lazy" width="900" height="900">
+<img src="img/mega-aguacate.webp" alt="Pizza Mega con aguacate y jalapeño" loading="lazy" width="900" height="900">
+</div>
+</div>
+</section>
+
+<section style="background:var(--negro2)">
+<div class="contenedor">
+<h2>¿Cómo <span>pedir?</span></h2>
+<p class="sub">En tres pasos y sin descargar ninguna aplicación.</p>
+<div class="pasos">
+<div class="paso"><div class="n">1</div><h3>Agrega</h3><p>Escoge tus pizzas, especialidades o paquetes y agrégalos a tu pedido.</p></div>
+<div class="paso"><div class="n">2</div><h3>Envía</h3><p>Escribe tu dirección y manda el pedido completo por WhatsApp.</p></div>
+<div class="paso"><div class="n">3</div><h3>Disfruta</h3><p>Te la llevamos sin costo extra. Pagas en efectivo o por transferencia.</p></div>
+</div>
+</div>
+</section>
+
+<section id="ubicacion">
+<div class="contenedor">
+<h2>Visítanos <span>o llámanos</span></h2>
+<p class="sub">Estamos sobre Av. Chimalhuacán, en la colonia Agua Azul.</p>
+<div class="ubicacion">
+<div class="info">
+<div><h3>Dirección</h3><p>Av. Chimalhuacán 187, Col. Agua Azul, entre Lago Tequesquitengo y Lago Superior, Cd. Nezahualcóyotl, Edo. de Méx.</p></div>
+<div><h3>Horario</h3><p>Lunes a domingo de 12:00 pm a 10:30 pm</p></div>
+<div><h3>Teléfonos</h3><p><a href="tel:+525596680638">55 9668 0638</a><br><a href="tel:+525596680639">55 9668 0639</a><br>WhatsApp: <a href="#" data-wa="Hola Joe's Pizza, tengo una pregunta.">56 5247 8590</a></p></div>
+<div class="acciones">
+<a class="btn btn-rojo" href="https://www.google.com/maps/dir/?api=1&destination=Joe%27s%20pizza%20Agua%20Azul%20Nezahualc%C3%B3yotl&destination_place_id=ChIJm-SNjfD90YURluZp8ViaDd8" target="_blank" rel="noopener">Cómo llegar</a>
+<a class="btn btn-borde" href="tel:+525596680638">Llamar</a>
+</div>
+</div>
+<div class="mapa"><iframe src="https://www.google.com/maps?q=Joe%27s%20pizza%2C%20Av.%20Chimalhuac%C3%A1n%2C%20Agua%20Azul%2C%2057500%20Nezahualc%C3%B3yotl&z=16&output=embed" loading="lazy" title="Ubicación de Joe's Pizza" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</div>
+</div>
+</section>
+
+<section class="resena">
+<div class="contenedor">
+<h2>¿Te gustó <span>tu pizza?</span></h2>
+<p>Déjanos una reseña en Google. Nos ayuda muchísimo a que más vecinos nos conozcan.</p>
+<a class="btn btn-rojo" href="https://search.google.com/local/writereview?placeid=ChIJm-SNjfD90YURluZp8ViaDd8" target="_blank" rel="noopener">Dejar mi reseña</a>
+</div>
+</section>
+
+<footer>
+<div class="contenedor">
+<img src="img/logo.webp" alt="Joe's Pizza" width="440" height="183">
+<p>Joe's Pizza · Av. Chimalhuacán 187, Col. Agua Azul, Nezahualcóyotl</p>
+<p>Precios sujetos a cambio sin previo aviso.</p>
+</div>
+</footer>
+
+<a class="flotante" id="flotante" href="#" data-wa="Hola Joe's Pizza, quiero hacer un pedido." aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.2 1.3 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.6-8.4z"/></svg></a>
+
+<button class="barra-pedido" id="barraPedido">
+<span class="izq"><span class="cuenta" id="cuenta">0</span>Ver mi pedido</span>
+<span class="total" id="totalBarra">$0</span>
+</button>
+
+<div class="fondo-oscuro" id="fondo"></div>
+
+<div class="hoja" id="hojaPedido" role="dialog" aria-modal="true" aria-labelledby="tituloPedido">
+<div class="cab"><h3 id="tituloPedido">Tu <span style="color:var(--amarillo)">pedido</span></h3><button class="cerrar" data-cerrar aria-label="Cerrar">&#10005;</button></div>
+<div id="listaPedido"></div>
+<div class="suma"><span style="font-weight:800">Total</span><span class="precio" id="totalPedido">$0</span></div>
+<div class="campos">
+<div><label for="nombre">Tu nombre</label><input id="nombre" autocomplete="name" placeholder="¿A nombre de quién?"></div>
+<div><label for="direccion">Dirección de entrega</label><input id="direccion" autocomplete="street-address" placeholder="Calle, número y colonia"></div>
+<div><label for="referencias">Referencias (opcional)</label><input id="referencias" placeholder="Entre calles, color de la casa…"></div>
+<div><label>Forma de pago</label>
+<div class="pagos">
+<label><input type="radio" name="pago" value="Efectivo" checked><span>Efectivo</span></label>
+<label><input type="radio" name="pago" value="Transferencia"><span>Transferencia</span></label>
+</div></div>
+<div id="cambioCaja"><label for="cambio">¿Con cuánto pagas? (opcional)</label><input id="cambio" inputmode="numeric" placeholder="Para llevarte cambio"></div>
+</div>
+<p class="error" id="error"></p>
+<button class="btn btn-wa" id="enviar">Enviar pedido por WhatsApp</button>
+<button class="vaciar" id="vaciar">Vaciar pedido</button>
+</div>
+
+<div class="hoja" id="hojaElegir" role="dialog" aria-modal="true" aria-labelledby="tituloElegir">
+<div class="cab"><h3 id="tituloElegir"></h3><button class="cerrar" data-cerrar aria-label="Cerrar">&#10005;</button></div>
+<p style="color:var(--gris)" id="textoElegir"></p>
+<div class="elegir-lista" id="listaElegir"></div>
+<button class="btn btn-amarillo" id="confirmarElegir">Agregar al pedido</button>
+</div>
+
+<div class="aviso" id="aviso"></div>
+
+<script>
+const WHATSAPP = "525652478590";
+const ABRE = 12 * 60;
+const CIERRA = 22 * 60 + 30;
+
+const ESPECIALIDADES = [
+  { nombre: "Joe's Especial", ingredientes: "Frijol, champiñón, jalapeño, chorizo, tocino y aguacate" },
+  { nombre: "Bienvenida Especial", ingredientes: "Champiñón, carne molida, pepperoni, pimiento verde y aceitunas" },
+  { nombre: "Mafiosa", ingredientes: "Champiñón, salami, jalapeño, tocino y aguacate" },
+  { nombre: "Hawaiana", ingredientes: "Piña, jamón y tocino" },
+  { nombre: "Hawaiana Especial", ingredientes: "Piña, jamón, cereza y durazno" },
+  { nombre: "Ranchera", ingredientes: "Frijol, jalapeño, chorizo, tocino y aguacate" },
+  { nombre: "Al Pastor", ingredientes: "Carne al pastor, cebolla, piña y chipotle" },
+  { nombre: "Vegetariana", ingredientes: "Champiñón, cebolla, pimiento verde, aceituna y elote" },
+  { nombre: "Pepperoni", ingredientes: "Pepperoni y queso" },
+  { nombre: "Pepperoni Especial", ingredientes: "Pepperoni y champiñón" },
+  { nombre: "Oriental", ingredientes: "Champiñón, pollo y elote" },
+  { nombre: "Pollo BBQ", ingredientes: "Pechuga en salsa BBQ" },
+  { nombre: "Carnes Frías", ingredientes: "Pierna, salchicha, pepperoni y tocino" },
+  { nombre: "Premium", ingredientes: "Champiñón, carne molida y pimiento verde" },
+  { nombre: "Cheese Flavor", ingredientes: "Manchego, mozzarella, asadero y parmesano" },
+  { nombre: "Mexicana", ingredientes: "Pierna, pollo, jalapeño y aguacate" },
+  { nombre: "Cubana", ingredientes: "Pierna, atún, jalapeño, jitomate, tocino y aguacate" },
+  { nombre: "Clásica", ingredientes: "Champiñón, cebolla, pimiento verde, pepperoni y aceitunas" }
+];
+
+const TAMANOS = [
+  { id: "chica", nombre: "Chicas", cm: 24, rebanadas: 6, precio: 209, foto: "img/pepperoni.webp" },
+  { id: "mediana", nombre: "Medianas", cm: 30, rebanadas: 8, precio: 295, foto: "img/pollo-bbq.webp" },
+  { id: "grande", nombre: "Grandes", cm: 35, rebanadas: 8, precio: 359, foto: "img/joes-especial.webp" },
+  { id: "familiar", nombre: "Familiares", cm: 42, rebanadas: 12, precio: 439, foto: "img/dedos-aguacate.webp" }
+];
+
+const CATEGORIAS = [
+  { id: "especiales", nombre: "Especiales" },
+  { id: "dosxuno", nombre: "2x1" },
+  { id: "paquetes", nombre: "Paquetes" }
+];
+
+const PRODUCTOS = [
+  { id: "mega", cat: "especiales", nombre: "Pizza Mega", etiqueta: "24 rebanadas", detalle: "35 x 52 cm, 4 especialidades, orilla rellena de queso Philadelphia y refresco de 1.75 L.", precio: 409, foto: "img/mega-cuatro.webp", elegir: 4 },
+  { id: "dedos", cat: "especiales", nombre: "Pizza de Dedos", etiqueta: "Orilla rellena", detalle: "Tamaño familiar, 12 rebanadas, 2 especialidades, orilla rellena de queso Philadelphia y refresco de 1.75 L.", precio: 349, foto: "img/dedos-chorizo.webp", elegir: 2 },
+  { id: "barra", cat: "especiales", nombre: "Pizza Barra", etiqueta: "20 x 52 cm", detalle: "12 rebanadas, 2 especialidades, orilla rellena de queso Philadelphia y refresco de sabor de 2 L.", precio: 285, foto: "img/mega-aguacate.webp", elegir: 2 },
+  ...TAMANOS.map(t => ({ id: "2x1-" + t.id, cat: "dosxuno", nombre: "2 " + t.nombre, etiqueta: "2x1", detalle: t.cm + " cm, " + t.rebanadas + " rebanadas cada una. Elige 2 especialidades.", precio: t.precio, foto: t.foto, elegir: 2 })),
+  { id: "p1", cat: "paquetes", nombre: "Paquete 1", etiqueta: "El más barato", detalle: "1 pizza grande Hawaiana o Pepperoni.", precio: 179, foto: "img/pepperoni.webp", elegir: 1, opciones: ["Hawaiana", "Pepperoni"] },
+  { id: "p2", cat: "paquetes", nombre: "Paquete 2", etiqueta: "Con papas", detalle: "1 pizza grande de cualquier especialidad, refresco Mundet de 2 L y 1 orden de papas a la francesa.", precio: 319, foto: "img/pollo-bbq.webp", elegir: 1 },
+  { id: "p3", cat: "paquetes", nombre: "Paquete 3", etiqueta: "Para la fiesta", detalle: "3 pizzas grandes de cualquier especialidad y 1 refresco de 2 L.", precio: 465, foto: "img/mega-surtida.webp", elegir: 3 },
+  { id: "p4", cat: "paquetes", nombre: "Paquete 4", etiqueta: "Con spaghetti", detalle: "1 pizza familiar de cualquier especialidad, 1 spaghetti gratinado y 1 refresco de 2 L.", precio: 359, foto: "img/dedos-aguacate.webp", elegir: 1 }
+];
+
+const $ = id => document.getElementById(id);
+let catActual = "especiales";
+let tamanoActual = TAMANOS[2];
+let siguienteSelect = 1;
+let pedido = [];
+let eligiendo = null;
+
+function guardar() {
+  try { localStorage.setItem("joes-pedido", JSON.stringify(pedido)); } catch (e) {}
+}
+
+function cargar() {
+  try { pedido = JSON.parse(localStorage.getItem("joes-pedido")) || []; } catch (e) { pedido = []; }
+}
+
+function dinero(n) {
+  return "$" + n.toLocaleString("es-MX");
+}
+
+function aviso(texto) {
+  const caja = $("aviso");
+  caja.textContent = texto;
+  caja.classList.add("ver");
+  clearTimeout(caja.tiempo);
+  caja.tiempo = setTimeout(() => caja.classList.remove("ver"), 2000);
+}
+
+function minutosMexico() {
+  const partes = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+  const h = +partes.find(p => p.type === "hour").value;
+  const m = +partes.find(p => p.type === "minute").value;
+  return h * 60 + m;
+}
+
+function pintarEstado() {
+  const min = minutosMexico();
+  const abierto = min >= ABRE && min < CIERRA;
+  const caja = $("estado");
+  caja.className = "estado " + (abierto ? "abierto" : "cerrado");
+  caja.querySelector("span").textContent = abierto ? "Abierto ahora" : "Abrimos a las 12:00";
+}
+
+function pintarCategorias() {
+  $("categorias").innerHTML = CATEGORIAS.map(c => `<button class="chip ${c.id === catActual ? "activo" : ""}" data-cat="${c.id}">${c.nombre}</button>`).join("");
+  $("categorias").querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+    catActual = b.dataset.cat;
+    pintarCategorias();
+    pintarCarrusel();
+  }));
+}
+
+function pintarCarrusel() {
+  const lista = PRODUCTOS.filter(p => p.cat === catActual);
+  $("carrusel").innerHTML = lista.map((p, i) => `
+    <article class="producto" style="animation-delay:${i * 60}ms">
+      <div class="foto"><img src="${p.foto}" alt="${p.nombre}" loading="lazy" width="900" height="900"><span>${p.etiqueta}</span></div>
+      <div class="cuerpo">
+        <div class="titulo">${p.nombre}</div>
+        <p>${p.detalle}</p>
+        <div class="pie"><span class="precio">${dinero(p.precio)}</span><button class="btn btn-amarillo" data-agregar="${p.id}">Agregar</button></div>
+      </div>
+    </article>`).join("");
+  $("carrusel").scrollLeft = 0;
+  $("carrusel").querySelectorAll("[data-agregar]").forEach(b => b.addEventListener("click", () => abrirElegir(PRODUCTOS.find(p => p.id === b.dataset.agregar))));
+}
+
+function abrirElegir(producto) {
+  eligiendo = producto;
+  const opciones = producto.opciones || ESPECIALIDADES.map(e => e.nombre);
+  $("tituloElegir").textContent = producto.nombre;
+  $("textoElegir").textContent = producto.elegir === 1 ? "Elige la especialidad." : "Elige " + producto.elegir + " especialidades.";
+  $("listaElegir").innerHTML = Array.from({ length: producto.elegir }, (_, i) => `
+    <div><label for="elegir${i}">${producto.elegir === 1 ? "Especialidad" : "Especialidad " + (i + 1)}</label>
+    <select id="elegir${i}">${opciones.map((o, j) => `<option ${j === i % opciones.length ? "selected" : ""}>${o}</option>`).join("")}</select></div>`).join("");
+  abrir("hojaElegir");
+}
+
+function agregar(producto, especialidades) {
+  const clave = producto.id + "|" + especialidades.join(",");
+  const existente = pedido.find(x => x.clave === clave);
+  if (existente) {
+    existente.cantidad++;
+  } else {
+    pedido.push({ clave, id: producto.id, nombre: producto.cat === "dosxuno" ? "2x1 de " + producto.nombre : producto.nombre, precio: producto.precio, foto: producto.foto, especialidades, cantidad: 1 });
+  }
+  guardar();
+  pintarPedido(true);
+  aviso(producto.nombre + " agregado");
+}
+
+function totales() {
+  return pedido.reduce((a, x) => ({ cuenta: a.cuenta + x.cantidad, total: a.total + x.cantidad * x.precio }), { cuenta: 0, total: 0 });
+}
+
+function pintarPedido(brincar) {
+  const { cuenta, total } = totales();
+  $("cuenta").textContent = cuenta;
+  $("totalBarra").textContent = dinero(total);
+  $("totalPedido").textContent = dinero(total);
+  $("barraPedido").classList.toggle("ver", cuenta > 0);
+  $("flotante").style.display = cuenta > 0 ? "none" : "flex";
+  if (brincar) {
+    $("cuenta").classList.remove("brinca");
+    void $("cuenta").offsetWidth;
+    $("cuenta").classList.add("brinca");
+  }
+  if (!pedido.length) {
+    $("listaPedido").innerHTML = `<p class="vacio">Tu pedido está vacío. Agrega algo del menú.</p>`;
+    return;
+  }
+  $("listaPedido").innerHTML = pedido.map((x, i) => `
+    <div class="item">
+      <img src="${x.foto}" alt="">
+      <div class="det"><b>${x.nombre}</b><small>${x.especialidades.join(", ")}</small><small>${dinero(x.precio)} c/u</small></div>
+      <div class="cant">
+        <button data-menos="${i}" aria-label="Quitar uno">&minus;</button>
+        <span>${x.cantidad}</span>
+        <button data-mas="${i}" aria-label="Agregar uno">+</button>
+      </div>
+    </div>`).join("");
+  $("listaPedido").querySelectorAll("[data-mas]").forEach(b => b.addEventListener("click", () => {
+    pedido[b.dataset.mas].cantidad++;
+    guardar();
+    pintarPedido(true);
+  }));
+  $("listaPedido").querySelectorAll("[data-menos]").forEach(b => b.addEventListener("click", () => {
+    const x = pedido[b.dataset.menos];
+    x.cantidad--;
+    if (x.cantidad <= 0) pedido.splice(b.dataset.menos, 1);
+    guardar();
+    pintarPedido(false);
+    if (!pedido.length) cerrarTodo();
+  }));
+}
+
+function abrir(id) {
+  document.querySelectorAll(".hoja").forEach(h => h.classList.remove("ver"));
+  $(id).classList.add("ver");
+  $("fondo").classList.add("ver");
+  document.body.classList.add("bloqueado");
+}
+
+function cerrarTodo() {
+  document.querySelectorAll(".hoja").forEach(h => h.classList.remove("ver"));
+  $("fondo").classList.remove("ver");
+  document.body.classList.remove("bloqueado");
+}
+
+function enviarPedido() {
+  const nombre = $("nombre").value.trim();
+  const direccion = $("direccion").value.trim();
+  const referencias = $("referencias").value.trim();
+  const pago = document.querySelector("input[name=pago]:checked").value;
+  const cambio = $("cambio").value.trim();
+  if (!pedido.length) { $("error").textContent = "Tu pedido está vacío."; return; }
+  if (!direccion) { $("error").textContent = "Escribe tu dirección para poder llevarte tu pedido."; $("direccion").focus(); return; }
+  $("error").textContent = "";
+  try { localStorage.setItem("joes-datos", JSON.stringify({ nombre, direccion, referencias })); } catch (e) {}
+  const { total } = totales();
+  const lineas = ["Hola Joe's Pizza, quiero hacer este pedido:", ""];
+  pedido.forEach(x => {
+    lineas.push(`${x.cantidad} x ${x.nombre} (${dinero(x.precio * x.cantidad)})`);
+    lineas.push(`   ${x.especialidades.join(", ")}`);
+  });
+  lineas.push("", `Total: ${dinero(total)}`, "");
+  if (nombre) lineas.push(`Nombre: ${nombre}`);
+  lineas.push(`Dirección: ${direccion}`);
+  if (referencias) lineas.push(`Referencias: ${referencias}`);
+  lineas.push(`Pago: ${pago}` + (pago === "Efectivo" && cambio ? ` (pago con $${cambio})` : ""));
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lineas.join("\n")), "_blank");
+}
+
+function pintarTamanos() {
+  $("tamanos").innerHTML = TAMANOS.map(t => `
+    <button class="tamano ${t.id === tamanoActual.id ? "activo" : ""}" data-id="${t.id}">
+      <div class="titulo">2 ${t.nombre}</div>
+      <div class="precio">${dinero(t.precio)}</div>
+      <small>${t.cm} cm · ${t.rebanadas} rebanadas c/u</small>
+    </button>`).join("");
+  $("tamanos").querySelectorAll(".tamano").forEach(b => b.addEventListener("click", () => {
+    tamanoActual = TAMANOS.find(t => t.id === b.dataset.id);
+    pintarTamanos();
+    actualizarResumen();
+  }));
+}
+
+function llenarSelects() {
+  const opciones = ESPECIALIDADES.map(e => `<option>${e.nombre}</option>`).join("");
+  $("esp1").innerHTML = opciones;
+  $("esp2").innerHTML = opciones;
+  $("esp2").selectedIndex = 8;
+  $("esp1").addEventListener("change", actualizarResumen);
+  $("esp2").addEventListener("change", actualizarResumen);
+}
+
+function actualizarResumen() {
+  $("resumen").innerHTML = `Tu 2x1: <b>2 pizzas ${tamanoActual.nombre.toLowerCase()}</b> (${$("esp1").value} y ${$("esp2").value}) por <b>${dinero(tamanoActual.precio)}</b>`;
+}
+
+function pintarEspecialidades() {
+  $("especialidades").innerHTML = ESPECIALIDADES.map((e, i) => `
+    <div class="esp">
+      <div class="titulo">${e.nombre}</div>
+      <p>${e.ingredientes}</p>
+      <button data-i="${i}">+ Usar en mi 2x1</button>
+    </div>`).join("");
+  $("especialidades").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    const nombre = ESPECIALIDADES[b.dataset.i].nombre;
+    $(siguienteSelect === 1 ? "esp1" : "esp2").value = nombre;
+    aviso(nombre + (siguienteSelect === 1 ? " como primera pizza" : " como segunda pizza"));
+    siguienteSelect = siguienteSelect === 1 ? 2 : 1;
+    actualizarResumen();
+    $("tamanos").scrollIntoView({ block: "center" });
+  }));
+}
+
+$("agregar2x1").addEventListener("click", () => {
+  agregar(PRODUCTOS.find(p => p.id === "2x1-" + tamanoActual.id), [$("esp1").value, $("esp2").value]);
+});
+
+$("confirmarElegir").addEventListener("click", () => {
+  const elegidas = Array.from($("listaElegir").querySelectorAll("select")).map(s => s.value);
+  agregar(eligiendo, elegidas);
+  cerrarTodo();
+});
+
+$("barraPedido").addEventListener("click", () => abrir("hojaPedido"));
+$("fondo").addEventListener("click", cerrarTodo);
+document.querySelectorAll("[data-cerrar]").forEach(b => b.addEventListener("click", cerrarTodo));
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarTodo(); });
+$("enviar").addEventListener("click", enviarPedido);
+$("vaciar").addEventListener("click", () => { pedido = []; guardar(); pintarPedido(false); cerrarTodo(); });
+document.querySelectorAll("input[name=pago]").forEach(r => r.addEventListener("change", () => {
+  $("cambioCaja").style.display = document.querySelector("input[name=pago]:checked").value === "Efectivo" ? "block" : "none";
+}));
+
+$("flechaIzq").addEventListener("click", () => $("carrusel").scrollBy({ left: -306 }));
+$("flechaDer").addEventListener("click", () => $("carrusel").scrollBy({ left: 306 }));
+
+document.querySelectorAll("[data-wa]").forEach(a => a.addEventListener("click", ev => {
+  ev.preventDefault();
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(a.dataset.wa), "_blank");
+}));
+
+try {
+  const datos = JSON.parse(localStorage.getItem("joes-datos"));
+  if (datos) { $("nombre").value = datos.nombre || ""; $("direccion").value = datos.direccion || ""; $("referencias").value = datos.referencias || ""; }
+} catch (e) {}
+
+const TROZOS = [
+  { l: 6, t: 8, w: 38, k: "pep", d: 0 }, { l: 82, t: 6, w: 30, k: "pep", d: 1.2 },
+  { l: 2, t: 58, w: 26, k: "jal", d: .6 }, { l: 88, t: 56, w: 34, k: "jal", d: 2 },
+  { l: 14, t: 86, w: 20, k: "pina", d: 1.6 }, { l: 76, t: 84, w: 22, k: "pina", d: .4 },
+  { l: 46, t: 0, w: 18, k: "pina", d: 2.4 }, { l: 54, t: 92, w: 28, k: "pep", d: 3 },
+  { l: 26, t: 2, w: 30, k: "agua", d: 1 }, { l: 68, t: 94, w: 26, k: "agua", d: 2.2 }
+];
+
+function iniciarPizza() {
+  const esc = $("escenario");
+  const mover = $("mover");
+  const inclina = $("inclina");
+  const pista = $("pista");
+  const reducir = matchMedia("(prefers-reduced-motion: reduce)");
+  const trozos = TROZOS.map((t, i) => {
+    const el = document.createElement("span");
+    el.className = "trozo " + t.k;
+    el.style.cssText = `left:${t.l}%;top:${t.t}%;width:${t.w}px;height:${t.w}px`;
+    el.innerHTML = `<i style="animation-delay:${t.d}s"></i>`;
+    el.setAttribute("aria-hidden", "true");
+    esc.appendChild(el);
+    return { el, prof: .08 + (i % 3) * .06 };
+  });
+  let x = 0, y = 0, vx = 0, vy = 0, arrastrando = false, ultimo = null, raf = 0, movio = false;
+
+  function limites() {
+    return { mx: Math.max(40, (esc.clientWidth - mover.offsetWidth) / 2 + 30), my: Math.max(40, (esc.clientHeight - mover.offsetHeight) / 2 + 30) };
+  }
+
+  function pintar() {
+    const escala = arrastrando ? 1.08 : 1;
+    mover.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(${escala})`;
+    inclina.style.transform = `rotate(${Math.max(-25, Math.min(25, x * .15))}deg)`;
+    trozos.forEach(t => { t.el.style.transform = `translate(${-x * t.prof}px, ${-y * t.prof}px)`; });
+  }
+
+  function resorte() {
+    const { mx, my } = limites();
+    vx = (vx - x * .045) * .88;
+    vy = (vy - y * .045) * .88;
+    x += vx;
+    y += vy;
+    if (Math.abs(x) > mx) { x = Math.sign(x) * mx; vx *= -.6; }
+    if (Math.abs(y) > my) { y = Math.sign(y) * my; vy *= -.6; }
+    if (Math.abs(x) < .3 && Math.abs(y) < .3 && Math.abs(vx) < .2 && Math.abs(vy) < .2) {
+      x = y = 0;
+      pintar();
+      return;
+    }
+    pintar();
+    raf = requestAnimationFrame(resorte);
+  }
+
+  mover.addEventListener("pointerdown", e => {
+    cancelAnimationFrame(raf);
+    mover.setPointerCapture(e.pointerId);
+    arrastrando = true;
+    ultimo = { x: e.clientX, y: e.clientY };
+    vx = vy = 0;
+    mover.classList.add("arrastrando");
+    pintar();
+  });
+
+  mover.addEventListener("pointermove", e => {
+    if (!arrastrando) return;
+    const dx = e.clientX - ultimo.x;
+    const dy = e.clientY - ultimo.y;
+    ultimo = { x: e.clientX, y: e.clientY };
+    const { mx, my } = limites();
+    x = Math.max(-mx, Math.min(mx, x + dx));
+    y = Math.max(-my, Math.min(my, y + dy));
+    vx = dx;
+    vy = dy;
+    if (!movio && (Math.abs(x) > 6 || Math.abs(y) > 6)) {
+      movio = true;
+      pista.textContent = "¡Suéltala y regresa sola!";
+    }
+    pintar();
+  });
+
+  function soltar() {
+    if (!arrastrando) return;
+    arrastrando = false;
+    mover.classList.remove("arrastrando");
+    if (reducir.matches) {
+      x = y = vx = vy = 0;
+      pintar();
+      return;
+    }
+    raf = requestAnimationFrame(resorte);
+  }
+
+  mover.addEventListener("pointerup", soltar);
+  mover.addEventListener("pointercancel", soltar);
+  pintar();
+}
+
+iniciarPizza();
+cargar();
+pintarEstado();
+setInterval(pintarEstado, 60000);
+pintarCategorias();
+pintarCarrusel();
+pintarTamanos();
+llenarSelects();
+actualizarResumen();
+pintarEspecialidades();
+pintarPedido(false);
+</script>
+</body>
+</html>

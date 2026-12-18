@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menú | Joe's Pizza Agua Azul</title>
+<meta name="description" content="Menú completo de Joe's Pizza: especialidades al 2x1, Pizza Mega, Pizza de Dedos, Pizza Barra, paquetes y 18 especialidades. Descarga el menú en imagen.">
+<meta property="og:title" content="Menú de Joe's Pizza">
+<meta property="og:description" content="Especialidades al 2x1 desde $209. Servicio a domicilio sin costo extra.">
+<meta property="og:image" content="img/menu-joes-pizza.jpg">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="img/icono.png">
+<style>
+@font-face{font-family:"Bebas Neue";src:url(fuentes/bebas-neue.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:400;src:url(fuentes/inter-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:600;src:url(fuentes/inter-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:800;src:url(fuentes/inter-800.woff2) format("woff2");font-display:swap}
+:root{--negro:#111;--negro2:#1b1b1b;--negro3:#2a2a2a;--rojo:#d62828;--amarillo:#ffc300;--gris:#bdbdbd;--verde:#25d366;--verde-osc:#08361a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:140px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--negro);color:#fff;line-height:1.5;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.contenedor{width:min(1100px,92%);margin:auto}
+.bebas{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:1px;line-height:1}
+header{position:sticky;top:0;z-index:50;background:rgba(17,17,17,.96);backdrop-filter:blur(8px)}
+.barra{display:flex;align-items:center;justify-content:space-between;height:64px;border-bottom:3px solid var(--rojo)}
+.volver{display:flex;align-items:center;gap:6px;font-weight:600;font-size:.95rem;min-height:44px}
+.volver svg{width:20px;height:20px}
+.barra .logo{height:46px;width:auto}
+.estado{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:800;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.estado.abierto{background:rgba(37,211,102,.15);color:var(--verde)}
+.estado.cerrado{background:rgba(255,195,0,.15);color:var(--amarillo)}
+.estado i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.tabs{display:flex;gap:8px;padding:10px 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #262626}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:#222;color:#fff;border-radius:999px;padding:10px 16px;min-height:44px;display:flex;align-items:center;font-weight:800;font-size:.88rem;transition:background .15s}
+.tab.activo{background:var(--amarillo);color:var(--negro)}
+.portada{position:relative;overflow:hidden;background:linear-gradient(180deg,#2a0d0d,#111);padding:34px 0 30px}
+.portada .pizza{position:absolute;right:-90px;top:-20px;width:min(320px,58vw);transform:rotate(-15deg);filter:drop-shadow(0 16px 24px rgba(0,0,0,.6));animation:girar 40s linear infinite}
+@keyframes girar{to{transform:rotate(345deg)}}
+.portada h1{font-size:clamp(3.6rem,13vw,6rem);position:relative}
+.portada h1 span{color:var(--amarillo)}
+.portada p{color:#cfcfcf;max-width:min(460px,62%);margin:8px 0 20px;position:relative}
+.botones{display:flex;flex-wrap:wrap;gap:10px;position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 20px;min-height:48px;font-weight:800;font-size:.95rem;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.btn-amarillo{background:var(--amarillo);color:var(--negro)}
+.btn-borde{background:transparent;color:#fff;border:2px solid #fff}
+.btn-wa{background:var(--verde);color:var(--verde-osc)}
+section{padding:34px 0 6px}
+h2{font-size:clamp(2.3rem,7vw,3rem)}
+h2 span{color:var(--amarillo)}
+h2 .rojo{color:var(--rojo)}
+.nota{color:#a8a8a8;font-size:.9rem;margin:4px 0 14px}
+.grid2x1{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.caja{background:var(--negro2);border-radius:16px;padding:8px 8px 12px;display:flex;flex-direction:column}
+.caja img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:8px}
+.caja .txt{padding:0 6px;display:flex;flex-direction:column;flex:1}
+.caja b{font-size:1rem}
+.caja small{color:#a8a8a8;font-size:.82rem}
+.caja .precio{font-size:2.2rem;color:var(--amarillo);margin-top:auto;padding-top:4px}
+.etq{position:relative}
+.etq span{position:absolute;left:6px;top:6px;background:var(--amarillo);color:var(--negro);font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px}
+.especiales{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fila{display:flex;gap:12px;background:var(--negro2);border-radius:16px;padding:10px;align-items:center}
+.fila img{width:92px;height:92px;border-radius:12px;object-fit:cover;flex:none}
+.fila .txt{flex:1;min-width:0}
+.fila b{display:block;font-size:1.02rem}
+.fila small{color:var(--gris);font-size:.82rem;line-height:1.4;display:block}
+.fila .precio{font-size:2rem;color:var(--amarillo)}
+.queso{color:var(--amarillo);font-weight:800;font-size:.88rem;margin-top:10px}
+.paquetes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.paquetes .caja .txt p{font-size:.88rem;line-height:1.35}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filtro{background:transparent;color:#fff;border:1px solid #444;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600;font-size:.88rem;cursor:pointer}
+.filtro.activo{background:var(--rojo);border-color:var(--rojo)}
+.lista{display:grid;grid-template-columns:repeat(2,1fr);column-gap:28px}
+.esp{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #262626;animation:entrar .3s ease both}
+@keyframes entrar{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.esp .num{width:30px;flex:none;font-size:1.5rem;color:var(--rojo)}
+.esp b{color:var(--amarillo);display:block}
+.esp p{color:#d4d4d4;font-size:.9rem;line-height:1.4}
+.esp .marcas{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.esp .marcas span{font-size:.7rem;font-weight:800;background:#262626;color:#cfcfcf;padding:2px 8px;border-radius:999px}
+.sinres{color:var(--gris);padding:20px 0}
+.envio{background:var(--amarillo);color:var(--negro);border-radius:20px;padding:20px;margin:34px 0 0;display:flex;flex-direction:column;gap:4px}
+.envio .bebas{font-size:2rem}
+.envio p{font-size:.92rem;font-weight:600}
+.descarga{margin:22px 0 0;background:var(--negro2);border-radius:20px;padding:16px;display:flex;gap:16px;align-items:center}
+.descarga img{width:110px;border-radius:10px;flex:none;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.descarga div{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.descarga p{color:var(--gris);font-size:.9rem}
+footer{text-align:center;color:var(--gris);font-size:.85rem;padding:30px 0 120px}
+.pedir{position:fixed;left:0;right:0;bottom:14px;margin:0 auto;width:min(520px,calc(100% - 28px));z-index:60;box-shadow:0 10px 30px rgba(37,211,102,.3)}
+.aviso{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(16px);background:#fff;color:var(--negro);padding:12px 20px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:70;white-space:nowrap}
+.aviso.ver{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:860px){
+.grid2x1,.paquetes{grid-template-columns:1fr 1fr}
+.especiales{grid-template-columns:1fr}
+.lista{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+.barra .logo{height:40px}
+.volver span{display:none}
+.portada p{max-width:64%}
+.portada .pizza{width:190px;right:-70px;top:4px}
+.botones .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="contenedor barra">
+<a class="volver" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Inicio</span></a>
+<a href="index.html"><img class="logo" src="img/logo.webp" alt="Joe's Pizza" width="440" height="183"></a>
+<span class="estado" id="estado"><i></i><span></span></span>
+</div>
+<nav class="contenedor tabs" id="tabs">
+<a class="tab activo" href="#dosxuno">2x1</a>
+<a class="tab" href="#especiales">Especiales</a>
+<a class="tab" href="#paquetes">Paquetes</a>
+<a class="tab" href="#especialidades">Especialidades</a>
+</nav>
+</header>
+
+<div class="portada">
+<img class="pizza" src="img/pizza-recortada.webp" alt="" width="800" height="800">
+<div class="contenedor">
+<h1 class="bebas">Nuestro <span>menú</span></h1>
+<p>Especiales con orilla rellena de queso Philadelphia. Servicio a domicilio sin costo extra.</p>
+<div class="botones">
+<a class="btn btn-amarillo" href="img/menu-joes-pizza.jpg" download="Menu Joes Pizza.jpg" data-descargar id="descargar"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Descargar menú</a>
+<button class="btn btn-borde" id="compartir"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4"/><path d="M15.4 6.5l-6.8 4"/></svg>Compartir</button>
+</div>
+</div>
+</div>
+
+<main class="contenedor">
+
+<section id="dosxuno">
+<h2 class="bebas">Especialidades <span class="rojo">al 2x1</span></h2>
+<p class="nota">Llévate 2 pizzas del mismo tamaño, de cualquier especialidad.</p>
+<div class="grid2x1">
+<div class="caja"><img src="img/pepperoni.webp" alt="Pizza de pepperoni" loading="lazy" width="900" height="900"><div class="txt"><b>2 Chicas</b><small>24 cm · 6 rebanadas</small><span class="precio bebas">$209</span></div></div>
+<div class="caja"><img src="img/pollo-bbq.webp" alt="Pizza de pollo BBQ" loading="lazy" width="900" height="900"><div class="txt"><b>2 Medianas</b><small>30 cm · 8 rebanadas</small><span class="precio bebas">$295</span></div></div>
+<div class="caja"><img src="img/joes-especial.webp" alt="Pizza Joe's Especial" loading="lazy" width="900" height="900"><div class="txt"><b>2 Grandes</b><small>35 cm · 8 rebanadas</small><span class="precio bebas">$359</span></div></div>
+<div class="caja"><img src="img/dedos-aguacate.webp" alt="Pizza familiar" loading="lazy" width="900" height="900"><div class="txt"><b>2 Familiares</b><small>42 cm · 12 rebanadas</small><span class="precio bebas">$439</span></div></div>
+</div>
+</section>
+
+<section id="especiales">
+<h2 class="bebas">Pizzas <span>especiales</span></h2>
+<p class="nota">Para compartir con toda la familia. Incluyen refresco.</p>
+<div class="especiales">
+<div class="fila"><img src="img/mega-cuatro.webp" alt="Pizza Mega" loading="lazy" width="900" height="900"><div class="txt"><b>Pizza Mega</b><small>35 x 52 cm · 24 rebanadas · 4 especialidades + refresco 1.75 L</small></div><span class="precio bebas">$409</span></div>
+<div class="fila"><img src="img/dedos-chorizo.webp" alt="Pizza de Dedos" loading="lazy" width="900" height="900"><div class="txt"><b>Pizza de Dedos</b><small>Familiar · 12 rebanadas · 2 especialidades + refresco 1.75 L</small></div><span class="precio bebas">$349</span></div>
+<div class="fila"><img src="img/mega-aguacate.webp" alt="Pizza Barra" loading="lazy" width="900" height="900"><div class="txt"><b>Pizza Barra</b><small>20 x 52 cm · 12 rebanadas · 2 especialidades + refresco de sabor 2 L</small></div><span class="precio bebas">$285</span></div>
+</div>
+<p class="queso">Todas con orilla rellena de queso Philadelphia.</p>
+</section>
+
+<section id="paquetes">
+<h2 class="bebas">Paquetes</h2>
+<p class="nota">La forma más fácil de resolver la comida o la cena.</p>
+<div class="paquetes">
+<div class="caja"><div class="etq"><img src="img/pepperoni.webp" alt="Pizza de pepperoni" loading="lazy" width="900" height="900"><span>Paquete 1</span></div><div class="txt"><p>1 pizza grande Hawaiana o Pepperoni</p><span class="precio bebas">$179</span></div></div>
+<div class="caja"><div class="etq"><img src="img/pollo-bbq.webp" alt="Pizza de pollo BBQ" loading="lazy" width="900" height="900"><span>Paquete 2</span></div><div class="txt"><p>1 grande de cualquier especialidad + refresco Mundet 2 L + papas a la francesa</p><span class="precio bebas">$319</span></div></div>
+<div class="caja"><div class="etq"><img src="img/mega-surtida.webp" alt="Pizzas surtidas" loading="lazy" width="900" height="900"><span>Paquete 3</span></div><div class="txt"><p>3 pizzas grandes de cualquier especialidad + refresco 2 L</p><span class="precio bebas">$465</span></div></div>
+<div class="caja"><div class="etq"><img src="img/dedos-aguacate.webp" alt="Pizza familiar" loading="lazy" width="900" height="900"><span>Paquete 4</span></div><div class="txt"><p>1 familiar de cualquier especialidad + spaghetti gratinado + refresco 2 L</p><span class="precio bebas">$359</span></div></div>
+</div>
+</section>
+
+<section id="especialidades">
+<h2 class="bebas">Las <span>18 especialidades</span></h2>
+<p class="nota">Filtra para encontrar tu favorita.</p>
+<div class="filtros" id="filtros"></div>
+<div class="lista" id="lista"></div>
+</section>
+
+<div class="envio">
+<span class="bebas">Servicio a domicilio sin costo extra</span>
+<p>Todos los días de 12:00 pm a 10:30 pm · Efectivo o transferencia</p>
+<p style="font-weight:400">Av. Chimalhuacán 187, Col. Agua Azul, Nezahualcóyotl · Tel. <a href="tel:+525596680638">55 9668 0638</a></p>
+</div>
+
+<div class="descarga">
+<img src="img/menu-joes-pizza.jpg" alt="Vista previa del menú en imagen" loading="lazy" width="2160" height="2700">
+<div>
+<b>¿Lo quieres en tu celular?</b>
+<p>Descarga el menú en imagen y compártelo con tu familia.</p>
+<a class="btn btn-amarillo" href="img/menu-joes-pizza.jpg" download="Menu Joes Pizza.jpg" data-descargar><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Descargar</a>
+</div>
+</div>
+
+</main>
+
+<footer>
+<p>Joe's Pizza · Precios sujetos a cambio sin previo aviso.</p>
+</footer>
+
+<a class="btn btn-wa pedir" href="index.html#menu">Armar mi pedido</a>
+<div class="aviso" id="aviso"></div>
+
+<script>
+const ESPECIALIDADES = [
+  { nombre: "Joe's Especial", ingredientes: "Frijol, champiñón, jalapeño, chorizo, tocino y aguacate", tags: ["aguacate", "picante"] },
+  { nombre: "Bienvenida Especial", ingredientes: "Champiñón, carne molida, pepperoni, pimiento verde y aceitunas", tags: [] },
+  { nombre: "Mafiosa", ingredientes: "Champiñón, salami, jalapeño, tocino y aguacate", tags: ["aguacate", "picante"] },
+  { nombre: "Hawaiana", ingredientes: "Piña, jamón y tocino", tags: [] },
+  { nombre: "Hawaiana Especial", ingredientes: "Piña, jamón, cereza y durazno", tags: [] },
+  { nombre: "Ranchera", ingredientes: "Frijol, jalapeño, chorizo, tocino y aguacate", tags: ["aguacate", "picante"] },
+  { nombre: "Al Pastor", ingredientes: "Carne al pastor, cebolla, piña y chipotle", tags: ["picante"] },
+  { nombre: "Vegetariana", ingredientes: "Champiñón, cebolla, pimiento verde, aceituna y elote", tags: ["sincarne"] },
+  { nombre: "Pepperoni", ingredientes: "Pepperoni y queso", tags: [] },
+  { nombre: "Pepperoni Especial", ingredientes: "Pepperoni y champiñón", tags: [] },
+  { nombre: "Oriental", ingredientes: "Champiñón, pollo y elote", tags: ["pollo"] },
+  { nombre: "Pollo BBQ", ingredientes: "Pechuga en salsa BBQ", tags: ["pollo"] },
+  { nombre: "Carnes Frías", ingredientes: "Pierna, salchicha, pepperoni y tocino", tags: [] },
+  { nombre: "Premium", ingredientes: "Champiñón, carne molida y pimiento verde", tags: [] },
+  { nombre: "Cheese Flavor", ingredientes: "Manchego, mozzarella, asadero y parmesano", tags: ["sincarne"] },
+  { nombre: "Mexicana", ingredientes: "Pierna, pollo, jalapeño y aguacate", tags: ["aguacate", "picante", "pollo"] },
+  { nombre: "Cubana", ingredientes: "Pierna, atún, jalapeño, jitomate, tocino y aguacate", tags: ["aguacate", "picante"] },
+  { nombre: "Clásica", ingredientes: "Champiñón, cebolla, pimiento verde, pepperoni y aceitunas", tags: [] }
+];
+
+const FILTROS = [
+  { id: "todas", nombre: "Todas" },
+  { id: "aguacate", nombre: "Con aguacate" },
+  { id: "picante", nombre: "Picositas" },
+  { id: "pollo", nombre: "Con pollo" },
+  { id: "sincarne", nombre: "Sin carne" }
+];
+
+const MARCAS = { aguacate: "Aguacate", picante: "Picosita", pollo: "Pollo", sincarne: "Sin carne" };
+const $ = id => document.getElementById(id);
+let filtro = "todas";
+
+function aviso(texto) {
+  const caja = $("aviso");
+  caja.textContent = texto;
+  caja.classList.add("ver");
+  clearTimeout(caja.tiempo);
+  caja.tiempo = setTimeout(() => caja.classList.remove("ver"), 2200);
+}
+
+function pintarEstado() {
+  const partes = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+  const min = +partes.find(p => p.type === "hour").value * 60 + +partes.find(p => p.type === "minute").value;
+  const abierto = min >= 720 && min < 1350;
+  $("estado").className = "estado " + (abierto ? "abierto" : "cerrado");
+  $("estado").querySelector("span").textContent = abierto ? "Abierto" : "Abrimos 12:00";
+}
+
+function pintarFiltros() {
+  $("filtros").innerHTML = FILTROS.map(f => `<button class="filtro ${f.id === filtro ? "activo" : ""}" data-f="${f.id}">${f.nombre}</button>`).join("");
+  $("filtros").querySelectorAll(".filtro").forEach(b => b.addEventListener("click", () => {
+    filtro = b.dataset.f;
+    pintarFiltros();
+    pintarLista();
+  }));
+}
+
+function pintarLista() {
+  const lista = ESPECIALIDADES.map((e, i) => ({ ...e, num: String(i + 1).padStart(2, "0") })).filter(e => filtro === "todas" || e.tags.includes(filtro));
+  $("lista").innerHTML = lista.length ? lista.map((e, i) => `
+    <div class="esp" style="animation-delay:${i * 25}ms">
+      <span class="num bebas">${e.num}</span>
+      <div><b>${e.nombre}</b><p>${e.ingredientes}</p>${e.tags.length ? `<div class="marcas">${e.tags.map(t => `<span>${MARCAS[t]}</span>`).join("")}</div>` : ""}</div>
+    </div>`).join("") : `<p class="sinres">No hay especialidades con ese filtro.</p>`;
+}
+
+async function compartir() {
+  const url = location.href.split("#")[0];
+  const texto = "Mira el menú de Joe's Pizza: especialidades al 2x1 desde $209 y envío sin costo extra.";
+  try {
+    const resp = await fetch("img/menu-joes-pizza.jpg");
+    const archivo = new File([await resp.blob()], "Menu Joes Pizza.jpg", { type: "image/jpeg" });
+    if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+      await navigator.share({ files: [archivo], title: "Menú Joe's Pizza", text: texto + " " + url });
+      return;
+    }
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+  }
+  if (navigator.share) {
+    try { await navigator.share({ title: "Menú Joe's Pizza", text: texto, url }); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    aviso("Enlace copiado");
+  } catch (e) {
+    window.open("https://wa.me/?text=" + encodeURIComponent(texto + " " + url), "_blank");
+  }
+}
+
+let esperandoTab = false;
+function pedirMarcarTab() {
+  if (esperandoTab) return;
+  esperandoTab = true;
+  requestAnimationFrame(() => { esperandoTab = false; marcarTab(); });
+}
+
+function marcarTab() {
+  const secciones = ["dosxuno", "especiales", "paquetes", "especialidades"];
+  let actual = secciones[0];
+  secciones.forEach(id => { if ($(id).getBoundingClientRect().top < 170) actual = id; });
+  document.querySelectorAll(".tab").forEach(t => {
+    const activo = t.getAttribute("href") === "#" + actual;
+    if (activo && !t.classList.contains("activo")) {
+      const barra = $("tabs");
+      barra.scrollTo({ left: t.offsetLeft - (barra.clientWidth - t.offsetWidth) / 2, behavior: "smooth" });
+    }
+    t.classList.toggle("activo", activo);
+  });
+}
+
+$("compartir").addEventListener("click", compartir);
+async function descargar(ev) {
+  ev.preventDefault();
+  const ruta = "img/menu-joes-pizza.jpg";
+  try {
+    const resp = await fetch(ruta, { cache: "no-store" });
+    if (!resp.ok) throw new Error("sin imagen");
+    const url = URL.createObjectURL(await resp.blob());
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Menu Joes Pizza.jpg";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    aviso("Menú descargado");
+  } catch (e) {
+    window.open(ruta, "_blank");
+    aviso("Mantén presionada la imagen para guardarla");
+  }
+}
+
+document.querySelectorAll("[data-descargar]").forEach(a => a.addEventListener("click", descargar));
+window.addEventListener("scroll", pedirMarcarTab, { passive: true });
+
+pintarEstado();
+setInterval(pintarEstado, 60000);
+pintarFiltros();
+pintarLista();
+</script>
+</body>
+</html>
